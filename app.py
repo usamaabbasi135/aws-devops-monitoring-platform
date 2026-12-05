@@ -7,7 +7,7 @@ from datetime import datetime, timezone
 app = Flask(__name__)
 
 APP_NAME = "DevOps Infrastructure Portal"
-APP_VERSION = "1.0.0"
+APP_VERSION = "1.0.1"
 
 
 @app.route("/")
@@ -44,7 +44,8 @@ def home():
             <p>Welcome to our AWS DevOps project!</p>
             <p class="status">Application Status: Running</p>
             <p>Version: {APP_VERSION}</p>
-            <p>Powered by Python Flask and Docker</p>
+            <p>Powered by Python Flask, Docker and AWS EC2</p>
+            <p>Deployment Pipeline: Github</p>
         </div>
     </body>
     </html>
