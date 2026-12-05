@@ -1,4 +1,6 @@
+
 services:
+
   flask-app:
     build: .
     container_name: flask-app
@@ -7,8 +9,17 @@ services:
     ports:
       - "127.0.0.1:5000:5000"
 
+    env_file:
+      - .env
+
     environment:
       APP_ENV: production
+      DB_HOST: db
+      DB_PORT: 5432
+
+    depends_on:
+      db:
+        condition: service_healthy
 
     healthcheck:
       test:
@@ -20,9 +31,35 @@ services:
       timeout: 5s
       retries: 3
       start_period: 10s
-   
+
     networks:
       - app-network
+
+  db:
+    image: postgres:17-alpine
+    container_name: postgres-db
+    restart: unless-stopped
+
+    env_file:
+      - .env
+
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - pg_isready -U "$$POSTGRES_USER" -d "$$POSTGRES_DB"
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+    networks:
+      - app-network
+
+volumes:
+  postgres_data:
 
 networks:
   app-network:
